@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALFS</title>
+<style>
+html, body { margin: 0; background: #ffd9c2; }
+canvas { position: fixed; inset: 0; display: block; }
+#spacer { height: 600vh; }
+#hint { position: fixed; left: 50%; bottom: max(24px, 5vh); transform: translateX(-50%); font: 600 13px/1 system-ui, sans-serif; letter-spacing: .25em; color: rgba(255,255,255,.9); text-shadow: 0 1px 4px rgba(0,0,0,.35); pointer-events: none; transition: opacity .5s; }
+#hint::after { content: ""; display: block; width: 2px; height: 28px; margin: 12px auto 0; background: rgba(255,255,255,.85); animation: drop 1.6s ease-in-out infinite; }
+@keyframes drop { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/", "@dimforge/rapier3d-compat": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs" } }
+</script>
+</head>
+<body>
+<div id="hint">SCROLL</div>
+<div id="spacer"></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

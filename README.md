@@ -11,6 +11,7 @@
 - Vercel 배포 가이드: [docs/DEPLOY_VERCEL.md](docs/DEPLOY_VERCEL.md)
 - 광고 연동(AdSense · AdMob): [docs/ADS.md](docs/ADS.md)
 - **AI 비서 얼굴(빛나는 입자 얼굴 · 깜빡임 · 립싱크 · 자막 · 드래그 회전)**: 앱 주소 뒤에 `/ai-face/` ([app/public/ai-face/](app/public/ai-face/))
+- **ALFS 스크롤 3D 페이지(스크롤하면 카메라가 들어가고 글자가 하나씩 떠올라 정렬)**: 앱 주소 뒤에 `/alfs/` ([app/public/alfs/](app/public/alfs/))
 - 앱 소스: [app/](app/)
 - **가계부 앱(영수증·결제 문자 자동 분류 + 구글 시트 정산)**: [ledger/](ledger/README.md)
 
