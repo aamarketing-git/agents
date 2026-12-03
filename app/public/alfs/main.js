@@ -45,7 +45,7 @@ const floor = new THREE.Mesh( new THREE.CylinderGeometry( 6, 6.2, 0.4, 96 ), new
 floor.position.y = - 0.2;
 floor.receiveShadow = true;
 scene.add( floor );
-world.createCollider( RAPIER.ColliderDesc.cylinder( 0.2, 6 ).setTranslation( 0, - 0.2, 0 ).setRestitution( 0.3 ).setFriction( 0.8 ) );
+const floorCollider = world.createCollider( RAPIER.ColliderDesc.cylinder( 0.2, 6 ).setTranslation( 0, - 0.2, 0 ).setRestitution( 0.3 ).setFriction( 0.8 ) );
 const ground = new THREE.Mesh( new THREE.PlaneGeometry( 80, 80 ), new THREE.ShadowMaterial( { color: 0xc06d50, opacity: 0.25 } ) );
 ground.rotation.x = - Math.PI / 2;
 ground.position.y = - 0.41;
@@ -157,16 +157,31 @@ readScroll();
 const m = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3( 1, 1, 1 );
 const idQ = new THREE.Quaternion();
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
-let frame = 0;
+let frame = 0, shaken = false;
+// film mode (?film): the page is stepped by hand, one video frame at a time, for a frame-exact recording
+const FILM = new URLSearchParams( location.search ).has( 'film' );
+let stepsPerFrame = 2, frameInc = 1;
+let dropped = false, dropFrames = 0; // after the drop: the floor falls away and every ball and block falls with it
+const zero = new THREE.Vector3( 0, 0, 0 ), far = new THREE.Vector3( 0, - 99, 0 );
 function animate() {
 
 	s += ( target - s ) * 0.08; // glide, so a jumpy mouse wheel still looks smooth
 	if ( Math.abs( target - s ) < 0.0002 ) s = target;
+	tick();
+
+}
+function tick() {
 
 	world.timestep = 1 / 60;
-	world.step();
-	world.step();
-	frame ++;
+	for ( let k = 0; k < stepsPerFrame; k ++ ) world.step();
+	frame += frameInc;
+	if ( dropped ) {
+
+		dropFrames ++;
+		floor.position.y -= 0.004 * dropFrames; // the plate falls away too
+		if ( floor.position.y < - 30 ) floor.visible = false;
+
+	}
 
 	// letters: free physics at the top of the page, then one after another they rise and line up
 	const n = letters.length;
@@ -228,22 +243,38 @@ function animate() {
 		group.bodies.forEach( ( b, i ) => {
 
 			let t = b.translation();
+			let gone = false;
 			if ( t.y < - 3 ) {
 
-				b.setTranslation( { x: ( rand() - 0.5 ) * 1.2, y: 6 + rand() * 2, z: ( rand() - 0.5 ) * 0.8 }, true );
-				b.setLinvel( { x: 0, y: 0, z: 0 }, true );
-				t = b.translation();
+				if ( dropped ) {
+
+					b.setEnabled( false ); // fell out of the world: it does not come back
+					gone = true;
+
+				} else {
+
+					b.setTranslation( { x: ( rand() - 0.5 ) * 1.2, y: 6 + rand() * 2, z: ( rand() - 0.5 ) * 0.8 }, true );
+					b.setLinvel( { x: 0, y: 0, z: 0 }, true );
+					t = b.translation();
+
+				}
 
 			}
+			if ( ! b.isEnabled() ) gone = true;
 			const r = b.rotation();
-			m.compose( v.set( t.x, t.y, t.z ), q.set( r.x, r.y, r.z, r.w ), one );
+			m.compose( gone ? far : v.set( t.x, t.y, t.z ), q.set( r.x, r.y, r.z, r.w ), gone ? zero : one );
 			group.mesh.setMatrixAt( i, m );
 
 		} );
 		group.mesh.instanceMatrix.needsUpdate = true;
 
 	}
-	if ( frame === 200 ) shake();
+	if ( frame >= 200 && ! shaken ) {
+
+		shaken = true;
+		shake();
+
+	}
 
 	// camera: slow orbit around the pile at the top, then glide inward and settle in front of the row
 	const e = ease( clamp01( s / 0.9 ) );
@@ -255,5 +286,30 @@ function animate() {
 	renderer.render( scene, camera );
 
 }
-renderer.setAnimationLoop( animate );
+if ( ! FILM ) renderer.setAnimationLoop( animate );
+
+// ---------- film mode: a 25 s story at 30 fps, everything at 3x speed (6 physics steps per frame instead of 2) ----------
+// 0-2.5 s the pile | 2.5-11 s camera moves in, A-L-F-S rise one by one | 11-14 s hold
+// 14 s the floor falls away and every ball and block drops out | 17-25 s only ALFS is left, slow push-in
+const FPS = 30, SECONDS = 25;
+window.__film = {
+	fps: FPS, frames: FPS * SECONDS,
+	step( f ) {
+
+		const t = f / FPS;
+		stepsPerFrame = 6;
+		frameInc = 3;
+		s = clamp01( ( t - 2.5 ) / 8.5 );
+		if ( t >= 14 ) dropped = true;
+		tick();
+		if ( t > 17 ) {
+
+			const k = ease( clamp01( ( t - 17 ) / 8 ) );
+			camera.position.z = endDist * ( 1 - 0.18 * k );
+
+		}
+		renderer.render( scene, camera );
+
+	},
+};
 window.EXAMPLE = { renderer, scene, camera, ready: true, setScroll: ( x ) => ( target = s = x ) };
