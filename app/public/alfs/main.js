@@ -177,6 +177,7 @@ function tick() {
 	frame += frameInc;
 	if ( dropped ) {
 
+		if ( dropFrames === 0 ) world.removeCollider( floorCollider, true ); // the ground is gone: everything on it falls
 		dropFrames ++;
 		floor.position.y -= 0.004 * dropFrames; // the plate falls away too
 		if ( floor.position.y < - 30 ) floor.visible = false;
