@@ -261,6 +261,7 @@ function tick() {
 				}
 
 			}
+			if ( dropped && dropFrames > 45 && b.isEnabled() ) b.setEnabled( false ); // any piece still wedged between the letters goes too
 			if ( ! b.isEnabled() ) gone = true;
 			const r = b.rotation();
 			m.compose( gone ? far : v.set( t.x, t.y, t.z ), q.set( r.x, r.y, r.z, r.w ), gone ? zero : one );
