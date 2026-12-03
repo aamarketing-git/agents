@@ -10,6 +10,7 @@
 - 사용 가이드(사용자용): 앱 내 `/guide/` 또는 [app/public/guide/guide.pdf](app/public/guide/guide.pdf)
 - Vercel 배포 가이드: [docs/DEPLOY_VERCEL.md](docs/DEPLOY_VERCEL.md)
 - 광고 연동(AdSense · AdMob): [docs/ADS.md](docs/ADS.md)
+- **AI 비서 얼굴(빛나는 입자 얼굴 · 깜빡임 · 립싱크 · 자막 · 드래그 회전)**: 앱 주소 뒤에 `/ai-face/` ([app/public/ai-face/](app/public/ai-face/))
 - 앱 소스: [app/](app/)
 - **가계부 앱(영수증·결제 문자 자동 분류 + 구글 시트 정산)**: [ledger/](ledger/README.md)
 
