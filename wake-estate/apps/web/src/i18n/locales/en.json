@@ -1,0 +1,45 @@
+{
+  "app": {
+    "title": "WAKE Virtual Estate",
+    "welcome": "Welcome to the WAKE Virtual Estate",
+    "hint": "Tap a glowing circle on the floor to move. Tap a product to take a closer look.",
+    "loading": "Preparing the showroom…",
+    "aiBadge": "Guided by AI staff",
+    "lowMode": "Light mode",
+    "lowModeOn": "Light mode on",
+    "lowModeSuggest": "Light mode is recommended on this device. Turn it on?",
+    "yes": "Turn on",
+    "no": "No thanks",
+    "language": "Language",
+    "zoneNav": "Go to"
+  },
+  "zones": {
+    "welcome": "Entrance",
+    "heritage": "Heritage",
+    "showroom": "Showroom",
+    "clean": "Clean",
+    "academy": "Academy"
+  },
+  "zone": {
+    "comingSoon": "This space is being prepared",
+    "comingSoonBody": "It will open as a photoreal space after the on-site capture in Yeongdong. For now, please visit the showroom.",
+    "goShowroom": "Go to showroom"
+  },
+  "viewer": {
+    "close": "Close",
+    "askAi": "Ask AI",
+    "buy": "Buy",
+    "dragHint": "Drag to rotate, pinch to zoom",
+    "aiComing": "The AI docent will be connected in the next phase.",
+    "buyComing": "The buy link will be connected once the shop address is provided.",
+    "placeholderNote": "Sample model. It will be replaced with the real product model and approved materials."
+  },
+  "products": {
+    "placeholderDesc": "Company-approved product information such as ingredients, size and how to take it will appear here.",
+    "p1": "Enzyme Collection Box (sample)",
+    "p2": "Amber Bottle (sample)",
+    "p3": "Premium Jar (sample)",
+    "p4": "Gift Box (sample)",
+    "p5": "Green Bottle (sample)"
+  }
+}

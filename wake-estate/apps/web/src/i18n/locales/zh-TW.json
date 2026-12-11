@@ -1,0 +1,45 @@
+{
+  "app": {
+    "title": "WAKE 虛擬總部",
+    "welcome": "歡迎來到 WAKE 虛擬總部",
+    "hint": "點擊地面上發光的圓圈即可移動。點擊產品可查看詳細內容。",
+    "loading": "正在準備展示廳…",
+    "aiBadge": "由 AI 員工為您導覽",
+    "lowMode": "輕量畫面",
+    "lowModeOn": "已開啟輕量畫面",
+    "lowModeSuggest": "建議此裝置使用輕量畫面。要開啟嗎？",
+    "yes": "開啟",
+    "no": "不用了",
+    "language": "語言",
+    "zoneNav": "前往空間"
+  },
+  "zones": {
+    "welcome": "入口",
+    "heritage": "傳承館",
+    "showroom": "展示廳",
+    "clean": "清新館",
+    "academy": "學院"
+  },
+  "zone": {
+    "comingSoon": "此空間正在準備中",
+    "comingSoonBody": "完成永同現場拍攝後，將以實景空間開放。目前請先參觀展示廳。",
+    "goShowroom": "前往展示廳"
+  },
+  "viewer": {
+    "close": "關閉",
+    "askAi": "詢問 AI",
+    "buy": "購買",
+    "dragHint": "拖曳旋轉，雙指縮放",
+    "aiComing": "AI 導覽員將在下一階段連接。",
+    "buyComing": "取得公司商城網址後將連接購買連結。",
+    "placeholderNote": "此為示意模型，將替換為實際產品模型與核准資料。"
+  },
+  "products": {
+    "placeholderDesc": "原料、容量、食用方法等經公司核准的產品資訊將顯示於此。",
+    "p1": "酵素系列禮盒（示意）",
+    "p2": "琥珀瓶（示意）",
+    "p3": "精品罐（示意）",
+    "p4": "禮品盒（示意）",
+    "p5": "綠瓶（示意）"
+  }
+}
