@@ -134,7 +134,7 @@ function frame_() {
 	camera.updateProjectionMatrix();
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	const tanH = Math.tan( THREE.MathUtils.degToRad( camera.fov / 2 ) ) * camera.aspect;
-	endDist = Math.max( 6.2, ( wordWidth / 2 + 0.7 ) / tanH );
+	endDist = Math.max( 6.2, ( wordWidth / 2 + 1.3 ) / tanH );
 
 }
 frame_();
@@ -307,7 +307,7 @@ window.__film = {
 		if ( t > 17 ) {
 
 			const k = ease( clamp01( ( t - 17 ) / 8 ) );
-			camera.position.z = endDist * ( 1 - 0.18 * k );
+			camera.position.z = endDist * ( 1 - 0.06 * k );
 
 		}
 		renderer.render( scene, camera );
