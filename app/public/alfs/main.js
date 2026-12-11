@@ -1,5 +1,5 @@
-// ALFS: big 3D letters drop and bounce while candy balls and blocks pour (Rapier physics).
-// Scroll the page: the camera moves in, and the letters A-L-F-S rise one by one into the air and line up side by side.
+// 오륜미네랄: big 3D letters drop and bounce while candy balls and blocks pour (Rapier physics).
+// Scroll the page: the camera moves in, and the letters the letters rise one by one into the air and line up side by side.
 //
 // Adapted from connect-ai-three example "physics" (kit by CONNECT AI LAB, MIT), which is adapted from the official
 // three.js example physics_rapier_instancing (MIT). Rapier: @dimforge/rapier3d-compat (Apache-2.0).
@@ -11,7 +11,7 @@ import { FontLoader } from 'three/addons/loaders/FontLoader.js';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const WORD = 'ALFS';
+const WORD = '오륜미네랄';
 const LIFT_Y = 2.5; // height of the finished row
 
 await RAPIER.init();
@@ -57,7 +57,7 @@ const rand = () => ( ( seed = ( seed * 16807 ) % 2147483647 ) / 2147483647 );
 
 // ---------- the letters: one rigid body each, collider = convex hull of the glyph ----------
 const font = await new FontLoader().loadAsync( 'assets/bold.typeface.json' );
-const letterColors = [ 0xff2d5f, 0x2f6bff, 0xffb000, 0x10b38a ];
+const letterColors = [ 0xff2d5f, 0x2f6bff, 0xffb000, 0x10b38a, 0x8a3dff ];
 const letters = [];
 let wordWidth = 0;
 {
@@ -140,7 +140,7 @@ function frame_() {
 frame_();
 window.addEventListener( 'resize', frame_ );
 
-// ---------- scroll: 0 = the pile, 1 = camera close and ALFS lined up ----------
+// ---------- scroll: 0 = the pile, 1 = camera close and the word lined up ----------
 const ease = ( t ) => t * t * ( 3 - 2 * t );
 const clamp01 = ( t ) => Math.min( 1, Math.max( 0, t ) );
 let target = 0, s = 0;
@@ -189,7 +189,7 @@ function tick() {
 	letters.forEach( ( L, i ) => {
 
 		let p = 0;
-		const start = 0.12 + i * 0.17, len = 0.3;
+		const len = 0.28, start = 0.12 + i * ( ( 0.96 - 0.12 - len ) / Math.max( 1, n - 1 ) );
 		p = ease( clamp01( ( s - start ) / len ) );
 
 		if ( p > 0 && ! L.lifted ) {
@@ -291,8 +291,8 @@ function tick() {
 if ( ! FILM ) renderer.setAnimationLoop( animate );
 
 // ---------- film mode: a 25 s story at 30 fps, everything at 3x speed (6 physics steps per frame instead of 2) ----------
-// 0-2.5 s the pile | 2.5-11 s camera moves in, A-L-F-S rise one by one | 11-14 s hold
-// 14 s the floor falls away and every ball and block drops out | 17-25 s only ALFS is left, slow push-in
+// 0-2.5 s the pile | 2.5-11 s camera moves in, the letters rise one by one | 11-14 s hold
+// 14 s the floor falls away and every ball and block drops out | 17-25 s only the word is left, slow push-in
 const FPS = 30, SECONDS = 25;
 window.__film = {
 	fps: FPS, frames: FPS * SECONDS,
