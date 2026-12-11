@@ -4,6 +4,7 @@ import ko from './locales/ko.json';
 import en from './locales/en.json';
 import zhTW from './locales/zh-TW.json';
 import ja from './locales/ja.json';
+import { getItem, setItem } from '../storage';
 
 export const LANGS = [
   { code: 'ko', label: '한국어' },
@@ -15,7 +16,7 @@ export const LANGS = [
 export type Lang = (typeof LANGS)[number]['code'];
 
 function initialLang(): Lang {
-  const saved = localStorage.getItem('wake.lang');
+  const saved = getItem('wake.lang');
   if (saved && LANGS.some((l) => l.code === saved)) return saved as Lang;
   const nav = navigator.language.toLowerCase();
   if (nav.startsWith('ko')) return 'ko';
@@ -33,7 +34,7 @@ i18n.use(initReactI18next).init({
 });
 
 i18n.on('languageChanged', (lng) => {
-  localStorage.setItem('wake.lang', lng);
+  setItem('wake.lang', lng);
   document.documentElement.lang = lng;
 });
 document.documentElement.lang = i18n.language;

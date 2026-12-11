@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import type { HotspotDef, ProductDef } from './content/showroom';
 import { HOTSPOTS } from './content/showroom';
+import { setItem } from './storage';
 
 export type ZoneId = 'welcome' | 'heritage' | 'showroom' | 'clean' | 'academy';
 export const ZONES: ZoneId[] = ['welcome', 'heritage', 'showroom', 'clean', 'academy'];
@@ -41,7 +42,7 @@ export function AppStateProvider({ children, initialLow }: { children: ReactNode
       openProduct: setProduct,
       low,
       setLow: (v) => {
-        localStorage.setItem('wake.low', v ? '1' : '0');
+        setItem('wake.low', v ? '1' : '0');
         setLowRaw(v);
       },
       toast,
