@@ -3,6 +3,9 @@ import * as THREE from 'three';
 import { Environment, Lightformer } from '@react-three/drei';
 import { HOTSPOTS, PRODUCTS, ROOM, type ProductDef } from '../../content/showroom';
 import { useApp } from '../../state';
+import { useTranslation } from 'react-i18next';
+import { ZONE_DEFS } from '../../content/zones';
+import { Avatar } from '../common';
 import { Hotspot } from '../Hotspot';
 import { ProductModel } from '../ProductModel';
 import { logoTexture, marbleTexture } from '../textures';
@@ -12,7 +15,8 @@ const WINE = '#4a0f1f';
 const BRASS = '#b8914a';
 
 export function Zone2Showroom() {
-  const { hotspot, goTo, openProduct, low } = useApp();
+  const { hotspot, goTo, openProduct, openAgent, low } = useApp();
+  const { t } = useTranslation();
   const marble = useMemo(() => {
     const t = marbleTexture(low ? 512 : 1024);
     t.repeat.set(ROOM.width / 3, ROOM.depth / 3);
@@ -67,6 +71,10 @@ export function Zone2Showroom() {
         <planeGeometry args={[1.8, 8]} />
         <meshStandardMaterial color="#3d0b18" roughness={1} />
       </mesh>
+
+      {ZONE_DEFS.showroom.agents.map((a) => (
+        <Avatar key={a.id} def={a} name={t(`agents.${a.id}.name`)} role={t(`agents.${a.id}.role`)} onOpen={() => openAgent(a.id)} />
+      ))}
 
       {HOTSPOTS.map((h) => (
         <Hotspot key={h.id} def={h} active={h.id === hotspot.id} onSelect={goTo} />

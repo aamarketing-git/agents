@@ -8,7 +8,7 @@ const SHOP_URL = import.meta.env.VITE_SHOP_URL as string | undefined;
 
 /** 제품을 누르면 열리는 전용 뷰어: 드래그 회전·확대 + 설명 패널 */
 export function ProductViewer() {
-  const { product, openProduct, showToast, low } = useApp();
+  const { product, openProduct, openAgent, showToast, low } = useApp();
   const { t } = useTranslation();
   if (!product) return null;
 
@@ -46,7 +46,7 @@ export function ProductViewer() {
         <p>{t('products.placeholderDesc')}</p>
         <p className="viewer-note">{t('viewer.placeholderNote')}</p>
         <div className="viewer-actions">
-          <button className="btn btn-gold" onClick={() => showToast(t('viewer.aiComing'))}>
+          <button className="btn btn-gold" onClick={() => { openProduct(null); openAgent('docent'); }}>
             {t('viewer.askAi')}
           </button>
           {SHOP_URL ? (

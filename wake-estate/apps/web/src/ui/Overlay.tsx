@@ -29,13 +29,17 @@ export function TopBar() {
 
 export function WelcomeHint() {
   const { t } = useTranslation();
-  const { zone, product } = useApp();
+  const { zone, product, agent, touring, startTour } = useApp();
   const [hidden, setHidden] = useState(false);
-  if (hidden || zone !== 'showroom' || product) return null;
+  if (hidden || zone !== 'welcome' || product || agent || touring !== null) return null;
   return (
-    <div className="welcome" onClick={() => setHidden(true)}>
+    <div className="welcome">
       <strong>{t('app.welcome')}</strong>
       <span>{t('app.hint')}</span>
+      <div className="welcome-actions">
+        <button className="btn btn-gold btn-sm" onClick={() => { setHidden(true); startTour(); }}>{t('app.startTour')}</button>
+        <button className="btn btn-line btn-sm" onClick={() => setHidden(true)}>{t('app.explore')}</button>
+      </div>
     </div>
   );
 }
@@ -51,20 +55,6 @@ export function ZoneBar() {
         </button>
       ))}
     </nav>
-  );
-}
-
-export function ComingSoonCard() {
-  const { t } = useTranslation();
-  const { zone, setZone } = useApp();
-  if (zone === 'showroom') return null;
-  return (
-    <div className="coming">
-      <h2>{t(`zones.${zone}`)}</h2>
-      <strong>{t('zone.comingSoon')}</strong>
-      <p>{t('zone.comingSoonBody')}</p>
-      <button className="btn btn-gold" onClick={() => setZone('showroom')}>{t('zone.goShowroom')}</button>
-    </div>
   );
 }
 
