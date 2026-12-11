@@ -1,0 +1,267 @@
+{
+  "app": {
+    "title": "WAKE Virtual Estate",
+    "welcome": "Welcome to the WAKE Virtual Estate",
+    "hint": "Tap a glowing circle on the floor to move, and tap an AI staff member to talk.",
+    "loading": "Preparing the showroom…",
+    "aiBadge": "Guided by AI staff",
+    "lowMode": "Light mode",
+    "lowModeOn": "Light mode on",
+    "lowModeSuggest": "Light mode is recommended on this device. Turn it on?",
+    "yes": "Turn on",
+    "no": "No thanks",
+    "language": "Language",
+    "zoneNav": "Go to",
+    "startTour": "Watch the guided tour",
+    "explore": "Explore on my own"
+  },
+  "zones": {
+    "welcome": "Entrance",
+    "heritage": "Heritage",
+    "showroom": "Showroom",
+    "clean": "Clean",
+    "academy": "Academy"
+  },
+  "zone": {
+    "comingSoon": "This space is being prepared",
+    "comingSoonBody": "It will open as a photoreal space after the on-site capture in Yeongdong. For now, please visit the showroom.",
+    "goShowroom": "Go to showroom"
+  },
+  "viewer": {
+    "close": "Close",
+    "askAi": "Ask AI",
+    "buy": "Buy",
+    "dragHint": "Drag to rotate, pinch to zoom",
+    "aiComing": "The AI docent will be connected in the next phase.",
+    "buyComing": "The buy link will be connected once the shop address is provided.",
+    "placeholderNote": "Sample model. It will be replaced with the real product model and approved materials."
+  },
+  "products": {
+    "placeholderDesc": "Company-approved product information such as ingredients, size and how to take it will appear here.",
+    "p1": "Enzyme Collection Box (sample)",
+    "p2": "Amber Bottle (sample)",
+    "p3": "Premium Jar (sample)",
+    "p4": "Gift Box (sample)",
+    "p5": "Green Bottle (sample)"
+  },
+  "scene": {
+    "welcome": {
+      "title": "WAKE Virtual Estate",
+      "body": "The home of WAKE, built on the grounds of Wine Korea.\nSee, ask, learn and join us.",
+      "langTitle": "Guidance in 4 languages",
+      "mapTitle": "Spaces",
+      "mapBody": "Heritage · Showroom · Clean Routine · Academy\nUse the buttons below to move at any time."
+    },
+    "heritage": {
+      "s1t": "Vineyard",
+      "s1b": "The story of the Yeongdong vineyards goes here, using company-approved materials.",
+      "s2t": "Winemaking",
+      "s2b": "The story of Wine Korea's winemaking process goes here.",
+      "s3t": "Aging",
+      "s3b": "Photos and videos of the cellar and aging will go here.",
+      "s4t": "How WAKE began",
+      "s4b": "The story of how WAKE started in this place goes here.",
+      "endT": "To be replaced with a real capture",
+      "endB": "After the on-site shoot in Yeongdong, this tunnel becomes a photoreal capture of the real cellar."
+    },
+    "clean": {
+      "title": "21-Day Clean Routine",
+      "body": "A program for keeping up daily habits together for 21 days. Try a day's routine at the five stations.",
+      "s1": "A glass of water in the morning",
+      "s2": "Keeping a meal log",
+      "s3": "A light walk",
+      "s4": "A bedtime routine",
+      "s5": "Sharing together"
+    },
+    "academy": {
+      "screenT": "Business Academy",
+      "screenB": "1 Understanding the company and spaces\n2 Sharing product information correctly\n3 Promotion rules and review standards\n4 Reading the published compensation disclosure",
+      "hallT": "Hall of Fame",
+      "hallB": "Where our leaders' names will be engraved"
+    }
+  },
+  "agents": {
+    "docent": {
+      "name": "AI Docent",
+      "role": "Spaces & products",
+      "greet": "Hello, I'm the docent of the WAKE Virtual Estate. What would you like to know?",
+      "qa": [
+        {
+          "q": "What kind of company is WAKE?",
+          "a": "WAKE introduces health foods from the grounds of Wine Korea. A full company profile will be added from approved materials soon. Would you like to see the story in the Heritage tunnel first?",
+          "tag": "pass",
+          "action": "heritage"
+        },
+        {
+          "q": "Where can I see the products?",
+          "a": "Our main products are on display in the showroom. Tap a product to rotate and zoom in. Shall I take you there?",
+          "tag": "pass",
+          "action": "showroom"
+        },
+        {
+          "q": "Will this cure my illness?",
+          "a": "I can't answer questions about health conditions or illnesses. Please consult a medical professional, and I'll connect you with your WAKE partner for product information.",
+          "tag": "redirect",
+          "note": "Illness question → advise seeing a doctor + connect to partner",
+          "action": "consult"
+        },
+        {
+          "q": "How should I take it?",
+          "a": "Directions will be provided from each product's approved materials. For now, I can connect you with your WAKE partner.",
+          "tag": "pass",
+          "action": "consult"
+        }
+      ]
+    },
+    "desk": {
+      "name": "AI Consultation Desk",
+      "role": "Inquiries & records (DB)",
+      "greet": "If you'd like a consultation, please leave your contact details. They are only received with your consent.",
+      "qa": [
+        {
+          "q": "Request a consultation",
+          "a": "Please leave your name and contact below. Your request is received only after you tick the consent box.",
+          "tag": "pass",
+          "action": "consult"
+        },
+        {
+          "q": "How is my information used?",
+          "a": "Only to arrange your consultation, and only shared with the partner who invited you. It is deleted after the set retention period.",
+          "tag": "pass"
+        },
+        {
+          "q": "How is my inquiry organized?",
+          "a": "Based on the spaces you visited and the products you looked at, I summarize your interest for your partner. You can watch this in 'Operations simulation' at the top left.",
+          "tag": "pass"
+        }
+      ]
+    },
+    "compliance": {
+      "name": "AI Compliance Officer",
+      "role": "Reviews every answer",
+      "greet": "I review the wording of every AI staff answer before it appears on screen.",
+      "qa": [
+        {
+          "q": "What do you review?",
+          "a": "I block or rewrite wording that claims to treat or prevent disease, states definite effects, or promises income. I also keep answers within approved materials.",
+          "tag": "pass"
+        },
+        {
+          "q": "Show me an example",
+          "a": "A sentence like 'a detox cleans your liver' becomes 'a 21-day clean routine for keeping up daily habits together'. I make answers describe the program, not effects.",
+          "tag": "rewrite",
+          "note": "'detox / liver cleanse' → 'clean routine', definite effect removed"
+        },
+        {
+          "q": "Do you check partners' posts too?",
+          "a": "Yes. A feature is planned where partners paste their social posts in advance, and I flag risky wording and suggest safer sentences.",
+          "tag": "pass"
+        }
+      ]
+    },
+    "onboarding": {
+      "name": "AI Onboarding Assistant",
+      "role": "First 30 days after joining",
+      "greet": "I'm the onboarding assistant for the 21-day clean routine and your first month after joining.",
+      "qa": [
+        {
+          "q": "What is the clean routine?",
+          "a": "It's a program for keeping up habits like drinking water, logging meals and light walks for 21 days. You can preview a day's routine at the five stations.",
+          "tag": "pass"
+        },
+        {
+          "q": "Will a detox clean my liver?",
+          "a": "I can't promise changes in your body. Instead, I help you keep up your habits for 21 days with daily reminders and logs.",
+          "tag": "rewrite",
+          "note": "'detox / liver cleanse' wording softened, definite effect removed"
+        },
+        {
+          "q": "How do you help after I join?",
+          "a": "On days 1, 3, 7 and 30 after joining, I help with your first order, first training and first meeting, so you never start alone.",
+          "tag": "pass"
+        }
+      ]
+    },
+    "coach": {
+      "name": "AI Sponsor Coach",
+      "role": "Business consultations",
+      "greet": "I'm the sponsor coach. I explain the business and help book consultations.",
+      "qa": [
+        {
+          "q": "How do I start the business?",
+          "a": "Start with the Academy's basic course, and I'll book a consultation with the partner who invited you.",
+          "tag": "pass",
+          "action": "consult"
+        },
+        {
+          "q": "How much can I earn a month?",
+          "a": "Income differs from person to person, so I can't promise any amount. I'll guide you to the company's published compensation disclosure.",
+          "tag": "redirect",
+          "note": "Income question → published disclosure (no income promises)"
+        },
+        {
+          "q": "Sign up as a member",
+          "a": "You'll go to the WAKE sign-up page with your partner's referral code (DEMO-001). In this demo you won't actually be redirected.",
+          "tag": "pass",
+          "action": "signup"
+        }
+      ]
+    }
+  },
+  "chat": {
+    "drafting": "Drafting an answer…",
+    "checking": "Compliance officer reviewing…",
+    "tag_pass": "Review passed",
+    "tag_rewrite": "Wording softened",
+    "tag_redirect": "Switched to a safe answer",
+    "close": "Close",
+    "consultTitle": "Consultation request (demo)",
+    "name": "Name",
+    "phone": "Phone",
+    "consent": "I agree to the collection and use of my information to arrange a consultation",
+    "submit": "Send request",
+    "consultDone": "Your request has been received and your partner will be notified. (Demo: nothing you entered is stored anywhere)",
+    "go": "Go to: {{zone}}",
+    "consultBtn": "Request consultation",
+    "signupBtn": "Sign up",
+    "signupDone": "Going to the WAKE sign-up page (referral DEMO-001). This demo does not actually redirect.",
+    "demo": "Demo answer · before real AI connection"
+  },
+  "sim": {
+    "open": "Operations simulation",
+    "invite": "Invite link",
+    "inviteVal": "/i/DEMO-001 · Demo partner",
+    "score": "Interest",
+    "stage": "Visitor stage",
+    "st_visit": "Visit",
+    "st_engaged": "Interested",
+    "st_hot": "Awaiting consult",
+    "st_signup": "Sign-up click",
+    "events": "Visit log",
+    "lead": "Leads",
+    "leadNone": "None yet",
+    "leadYes": "{{n}} · partner notified (demo)",
+    "note": "In the live service, this log is stored in the database and feeds the partner dashboard.",
+    "ev_visit_start": "Visit started",
+    "ev_zone_enter": "Changed space",
+    "ev_hotspot_click": "Moved",
+    "ev_product_view": "Viewed product",
+    "ev_chat_message": "Asked AI",
+    "ev_consult_request": "Requested consult",
+    "ev_signup_click": "Clicked sign-up",
+    "tour": "Guided tour",
+    "stopTour": "Stop tour"
+  },
+  "tour": {
+    "t1": "Welcome Hall — the WAKE Virtual Estate, entered with a single link",
+    "t2": "The AI docent and consultation desk greet visitors 24 hours a day",
+    "t3": "Heritage tunnel — where Wine Korea's real cellar will be captured",
+    "t4": "Story panels hold only company-approved materials",
+    "t5": "Prestige showroom — meet the products as in a luxury boutique",
+    "t6": "Tap a product to rotate it, zoom in and ask the AI",
+    "t7": "Clean Routine studio — preview the 21-day habit program",
+    "t8": "The vineyard outside will be replaced with footage from Yeongdong",
+    "t9": "Business Academy — learn the business and talk to the sponsor coach",
+    "t10": "Hall of Fame — leaders' names engraved before members worldwide"
+  }
+}
